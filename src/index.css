@@ -1,0 +1,72 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap');
+
+@theme {
+  --font-serif: "Lora", serif;
+  --font-sans: "Montserrat", sans-serif;
+
+  --color-ivory: #FFFFF0;
+  --color-navy: #00172D;
+  --color-gold: #C5A059;
+  --color-black: #000000;
+  --color-white: #FFFFFF;
+
+  --shadow-lux-ivory: 0 20px 40px rgba(0,0,0,0.05);
+  --shadow-lux-navy: 0 20px 40px rgba(0,0,0,0.3);
+
+  --animate-spin-slow: spin 8s linear infinite;
+  --animate-pulse-slow: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@layer base {
+  body {
+    @apply bg-ivory text-navy/90 font-sans;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-serif text-black;
+  }
+}
+
+@utility lux-glass-navy {
+  background: rgba(0, 23, 45, 0.95);
+  backdrop-filter: blur(8px);
+}
+
+@utility section-padding {
+  @apply py-20 md:py-32 px-[5vw];
+}
+
+@utility title-xl {
+  @apply text-5xl md:text-7xl lg:text-[7.5rem] leading-[0.9] -tracking-tight font-light font-serif;
+}
+
+@utility title-lg {
+  @apply text-4xl md:text-6xl leading-[1.05] tracking-tight font-serif font-light;
+}
+
+@utility title-md {
+  @apply text-2xl md:text-4xl leading-[1.2] tracking-tight font-serif;
+}
+
+@utility caps-label {
+  @apply font-sans uppercase tracking-[0.3em] text-[10px] md:text-[11px] font-bold;
+}
+
+@utility btn-primary {
+  @apply px-8 py-4 bg-navy text-white border border-gold font-sans uppercase tracking-[0.18em] text-[10px] font-semibold hover:bg-navy/90 hover:shadow-lux-navy transition-all duration-300 relative inline-flex items-center justify-center;
+}
+
+@utility btn-secondary {
+  @apply px-8 py-4 bg-transparent text-navy border border-navy/20 font-sans uppercase tracking-[0.18em] text-[10px] font-semibold hover:border-gold transition-all duration-300 inline-flex items-center justify-center;
+}
+
+@keyframes spin-slow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes pulse-slow {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
